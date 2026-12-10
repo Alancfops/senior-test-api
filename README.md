@@ -110,15 +110,15 @@ Rotas `/admin/*` exigem papel `ADMIN` ou `ASSISTANT` (`AdminGuard`); as demais f
 
 ## Como rodar
 
-Pré-requisitos: **Node.js 20+**, **Docker** (Postgres) e **make**.
+Pré-requisitos: **Node.js 20+**, **PostgreSQL 16** (local ou gerenciado) e **make**.
 
 ```bash
 git clone git@github.com:Alancfops/senior-test-api.git stf-api
 cd stf-api
 
-make setup      # primeira vez: deps, .env, Postgres
+make setup      # primeira vez: deps e .env (ajuste DATABASE_URL)
 make migrate    # migrations Prisma
-make start      # Postgres + API em watch (http://localhost:3000)
+make start      # API em watch (http://localhost:3000)
 
 # conta da professora (ADMIN) — senha temporária enviada por e-mail
 npm run admin:set -- --email professora@exemplo.com --name "Profa. Fulana"
@@ -136,7 +136,7 @@ Com a API no ar, suba os clientes nos repositórios deles: `make start-frontend`
 
 | Variável | Uso |
 |----------|-----|
-| `DATABASE_URL` | PostgreSQL (Docker: `senior:senior@localhost:5432/senior_test`) |
+| `DATABASE_URL` | PostgreSQL (ex.: `postgresql://senior:senior@localhost:5432/senior_test?schema=public`) |
 | `JWT_ACCESS_SECRET` | Segredo JWT (mín. 32 caracteres) — gere com `make secrets` |
 | `MAIL_PROVIDER` | `gmail`, `console` (código no terminal) ou `resend` |
 | `CORS_ORIGINS` | Origens do gerenciador web (ex.: `http://localhost:5173`) |
@@ -149,8 +149,7 @@ Teste o envio de e-mail: `make mail-check`.
 
 | Comando | Descrição |
 |---------|-----------|
-| `make start` | Postgres + API em watch |
-| `make db-up` / `make db-down` | Sobe / para o Postgres |
+| `make start` | API em watch |
 | `make migrate` / `make generate` | `prisma migrate dev` / `prisma generate` |
 | `make test` | Unitários + e2e |
 | `make lint` | ESLint |

@@ -6,7 +6,7 @@ Este repositório foi extraído de `senior-test-funcional/backend/` (histórico 
 
 | Repositório | Caminho local | Papel |
 |-------------|---------------|-------|
-| **stf-api** | este repo | API NestJS, Prisma, PostgreSQL (Docker), PDF, e-mail |
+| **stf-api** | este repo | API NestJS, Prisma, PostgreSQL, PDF, e-mail |
 | **senior-test-funcional** | `../senior-test-funcional` | App Expo + especificação de produto (`docs/product/`) |
 | **stf-gerenciador-web** | `../stf-gerenciador-web` | Painel admin web — consome `/auth/*` e `/admin/*` |
 

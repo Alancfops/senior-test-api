@@ -46,16 +46,16 @@ if (!e2eDatabaseUrl.includes(`/${E2E_DB_NAME}`)) {
   throw new Error(`Não foi possível derivar DATABASE_URL para ${E2E_DB_NAME}.`);
 }
 
+const maintenanceDatabaseUrl = devDatabaseUrl.replace(/\/senior_test(\?|$)/, '/postgres$1');
+
 try {
-  execSync('docker exec senior-test-postgres psql -U senior -d postgres -tc "SELECT 1"', {
-    stdio: 'ignore',
+  execSync(`npx prisma db execute --url "${maintenanceDatabaseUrl}" --stdin`, {
+    cwd: resolve(__dirname, '..'),
+    input: `CREATE DATABASE ${E2E_DB_NAME};`,
+    stdio: ['pipe', 'ignore', 'ignore'],
   });
-  execSync(
-    `docker exec senior-test-postgres psql -U senior -d postgres -c "CREATE DATABASE ${E2E_DB_NAME};"`,
-    { stdio: 'ignore' },
-  );
 } catch {
-  console.log(`>> Banco ${E2E_DB_NAME} já existe ou Docker indisponível — seguindo com migrate.`);
+  console.log(`>> Banco ${E2E_DB_NAME} já existe ou não pôde ser criado — seguindo com migrate.`);
 }
 
 execSync('npx prisma migrate deploy', {
