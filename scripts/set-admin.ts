@@ -7,13 +7,13 @@
  * aqui e já serve para entrar no app. Casos de uso:
  *
  *   # Definir a professora — promove a conta do app (mantém a senha) ou cria uma nova
- *   npm run admin:set -- --email professora@exemplo.com --name "Profa. Fulana"
+ *   npm run admin:set -- --email professora@exemplo.com --name "Maria Fulana"
  *
  *   # Recuperar acesso (já é a professora): gera nova senha temporária (vale também no app)
  *   npm run admin:set -- --email professora@exemplo.com
  *
  *   # Trocar a professora responsável: a conta ADMIN atual vira ajudante (ASSISTANT)
- *   npm run admin:set -- --email nova@exemplo.com --name "Profa. Nova" --replace
+ *   npm run admin:set -- --email nova@exemplo.com --name "Ana Nova" --replace
  *
  * Conta nova ou recuperação: a senha temporária vai para o e-mail da professora
  * (MAIL_PROVIDER do .env) e o gerenciador obriga a troca no 1º login. Se o

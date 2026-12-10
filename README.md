@@ -121,7 +121,7 @@ make migrate    # migrations Prisma
 make start      # API em watch (http://localhost:3000)
 
 # conta da professora (ADMIN) — senha temporária enviada por e-mail
-npm run admin:set -- --email professora@exemplo.com --name "Profa. Fulana"
+npm run admin:set -- --email professora@exemplo.com --name "Maria Fulana"
 ```
 
 Verificação: `curl http://localhost:3000/health` · Swagger em `/api/docs`.
